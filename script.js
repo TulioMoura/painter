@@ -13,6 +13,25 @@ blockEraser.state = false
         blockEraser.state = !blockEraser.state
     })
 
+let clearScreenBtn = document.getElementById("clearScreen")
+let clearScreenPopUp = document.getElementById("clearScreenPopUp")
+let clearScreenPopUpOk = document.getElementById("clearScreenPopUpOk")
+let clearScreenPopUpCancel = document.getElementById("clearScreenPopUpCancel")
+clearScreenBtn.addEventListener("click",()=>{
+   clearScreenPopUp.setAttribute("style","display:block;")
+})
+
+clearScreenPopUpOk.addEventListener("click",()=>{
+    ctx.fillStyle = "white"
+    ctx.fillRect(0,0,3840,2160)
+    
+    clearScreenPopUp.setAttribute("style","display:none;")
+})
+
+clearScreenPopUpCancel.addEventListener("click",()=>{
+    clearScreenPopUp.setAttribute("style","display:none;")
+})
+
 c.addEventListener("mousedown",(e)=>{
     if(blockEraser.state){
         let propx = 3840/ Number(e.target.clientWidth)
@@ -114,3 +133,5 @@ colorB.addEventListener("input",(e)=>{
     changePreviewColor(dctx, colorR.valueAsNumber, colorG.valueAsNumber,e.target.valueAsNumber)
     
 })
+
+changePreviewColor(dctx, colorR.valueAsNumber, colorG.valueAsNumber,colorB.valueAsNumber)
