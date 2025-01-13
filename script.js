@@ -1,5 +1,8 @@
 const c = document.getElementById("myCanvas");
 const d = document.getElementById("currentColor")
+
+
+
 const dctx = d.getContext("2d")
 const ctx = c.getContext("2d");
 
@@ -28,10 +31,11 @@ const colorB = document.getElementById("colorB")
 c.addEventListener( 'mousemove' ,(e)=>{
     x = e.offsetX
     y = e.offsetY
-    ctx.lineWidth = lineWidth.valueAsNumber * 10
+    
 
 
     if(e.buttons == 1){
+        ctx.lineWidth = lineWidth.valueAsNumber * 10
         ctx.beginPath()
         ctx.strokeStyle=`rgb(${colorR.valueAsNumber},${colorG.valueAsNumber},${colorB.valueAsNumber})`
         ctx.moveTo(x-e.movementX, y-e.movementY)
@@ -39,6 +43,7 @@ c.addEventListener( 'mousemove' ,(e)=>{
         ctx.stroke()
     }
     if(e.buttons == 2){
+        ctx.lineWidth = lineWidth.valueAsNumber * 40
         ctx.beginPath()
         ctx.strokeStyle = "white"
         ctx.moveTo(x-e.movementX, y-e.movementY)
@@ -47,7 +52,9 @@ c.addEventListener( 'mousemove' ,(e)=>{
     }
     
 })
-
+lineWidth.addEventListener("input",(e)=>{
+    document.getElementById("labelWidth").innerText = "Largura da Linha: "+e.target.valueAsNumber
+})
 
 colorR.addEventListener("input",(e)=>{
     document.getElementById("labelR").innerText = "R:"+e.target.valueAsNumber
