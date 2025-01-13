@@ -6,6 +6,45 @@ const d = document.getElementById("currentColor")
 const dctx = d.getContext("2d")
 const ctx = c.getContext("2d");
 
+let blockEraser = document.getElementById("blockEraser")
+blockEraser.state = false
+
+    blockEraser.addEventListener("click",()=>{
+        blockEraser.state = !blockEraser.state
+    })
+
+c.addEventListener("mousedown",(e)=>{
+    if(blockEraser.state){
+        let propx = 3840/ Number(e.target.clientWidth)
+    let propy = 2160/ Number(e.target.clientHeight)
+
+    x = e.offsetX * propx
+    y = e.offsetY * propy
+    blockEraser.x = x
+    blockEraser.y = y
+    }
+    
+})
+
+c.addEventListener("mouseup",(e)=>{
+    if(blockEraser.state){
+    let propx = 3840/ Number(e.target.clientWidth)
+    let propy = 2160/ Number(e.target.clientHeight)
+
+    x = e.offsetX * propx
+    y = e.offsetY * propy
+
+    w = x - blockEraser.x
+    h = y - blockEraser.y
+
+    ctx.fillStyle = "white"
+    ctx.fillRect(blockEraser.x, blockEraser.y,w,h)
+    blockEraser.state = !blockEraser.state
+    }
+    
+})
+
+
 document.getElementById("download").addEventListener("click", (e)=>{
     let url = c.toDataURL();
     const element = document.createElement("a")
@@ -29,8 +68,11 @@ const colorB = document.getElementById("colorB")
 
 
 c.addEventListener( 'mousemove' ,(e)=>{
-    x = e.offsetX
-    y = e.offsetY
+    let propx = 3840/ Number(e.target.clientWidth)
+    let propy = 2160/ Number(e.target.clientHeight)
+
+    x = e.offsetX * propx
+    y = e.offsetY * propy
     
 
 
@@ -38,7 +80,7 @@ c.addEventListener( 'mousemove' ,(e)=>{
         ctx.lineWidth = lineWidth.valueAsNumber * 10
         ctx.beginPath()
         ctx.strokeStyle=`rgb(${colorR.valueAsNumber},${colorG.valueAsNumber},${colorB.valueAsNumber})`
-        ctx.moveTo(x-e.movementX, y-e.movementY)
+        ctx.moveTo(x-(e.movementX* propx), y-(e.movementY * propy))
         ctx.lineTo(x,y)
         ctx.stroke()
     }

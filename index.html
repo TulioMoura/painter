@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="style.css">
     
 </head>
 <body>
-    <input type="range" id="lineWidth" min="0.2" max="1" step="0.2" name="lineWidth">
+    <div class="navbar">
+        <input type="range" id="lineWidth" min="0.2" max="1" step="0.2" name="lineWidth">
     <label for="lineWidth" id="labelWidth">Largura da linha: 0.5</label>
     <input type="range" id="colorR" min="0" max="255" step="1" name="colorR" value="0">
     <label for="colorR" id="labelR">R: 0</label>
@@ -18,7 +20,11 @@
     <canvas id="currentColor" width="50" height="50" style="border:1px solid #000000;">
     </canvas>
     <button type="button" id="download">Salvar</button>
-    <canvas id="myCanvas" width="800" height="800" style="border:1px solid #000000;">
+    <button type="button" id="blockEraser">Apagar Bloco</button>
+    
+    </div>
+    <div class="content"></div>
+        <canvas id="myCanvas" width="3840" height="2160" style="border:1px solid #000000;">
     </canvas>
 
     
