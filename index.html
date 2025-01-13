@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    <input type="range" id="lineWidth" min="0.2" max="1" step="0.2" name="lineWidth">
+    <label for="lineWidth">Largura da linha</label>
+    <input type="range" id="colorR" min="0" max="255" step="1" name="colorR" value="0">
+    <label for="colorR" id="labelR">R: 0</label>
+    <input type="range" id="colorG" min="0" max="255" step="1" name="colorG" value="0">
+    <label for="colorG" id="labelG">G: 0</label>
+    <input type="range" id="colorB" min="0" max="255" step="1" name="colorB" value="0">
+    <label for="colorB" id="labelB">B: 0</label>
+    <canvas id="currentColor" width="50" height="50" style="border:1px solid #000000;">
+    </canvas>
+    <button type="button" id="download">Salvar</button>
+    <canvas id="myCanvas" width="800" height="800" style="border:1px solid #000000;">
+    </canvas>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>
