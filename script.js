@@ -17,6 +17,25 @@ let clearScreenBtn = document.getElementById("clearScreen")
 let clearScreenPopUp = document.getElementById("clearScreenPopUp")
 let clearScreenPopUpOk = document.getElementById("clearScreenPopUpOk")
 let clearScreenPopUpCancel = document.getElementById("clearScreenPopUpCancel")
+
+let importImage = document.getElementById("imageImported")
+
+importImage.addEventListener("change",()=>{
+    const FR = new FileReader()
+    FR.readAsDataURL(importImage.files[0])
+    FR.onloadend = function () {
+        img = new Image()
+        img.src = FR.result
+        console.log(img.src)
+        img.onload = function () {
+            ctx.drawImage(img,0,0,3840,2160)
+        }
+        
+    console.log("foi")
+    }
+    }
+)
+
 clearScreenBtn.addEventListener("click",()=>{
    clearScreenPopUp.setAttribute("style","display:block;")
 })
