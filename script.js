@@ -26,12 +26,9 @@ importImage.addEventListener("change",()=>{
     FR.onloadend = function () {
         img = new Image()
         img.src = FR.result
-        console.log(img.src)
         img.onload = function () {
             ctx.drawImage(img,0,0,3840,2160)
         }
-        
-    console.log("foi")
     }
     }
 )
